@@ -32,11 +32,11 @@ def parsing_weather_dol_course():
 
  soup_bank = BeautifulSoup(response_bank.text, 'html5lib')
  soup_weather = BeautifulSoup(response_weather.text, 'html5lib')
+ dollar_course_table = soup_bank.find('div', class_='finance-exchange-rate__value')
+ weather_value = soup_weather.find('span', class_='t_0', style='display: block;')
 
- if soup_bank.find('div', class_='finance-exchange-rate__value') and soup_weather.find('span', class_='t_0', style = 'display: block;').text:  # проверка непустых строк
-  dollar_course_table = soup_bank.find('div', class_='finance-exchange-rate__value')
-  weather_value = soup_weather.find('span', class_='t_0', style = 'display: block;').text
-  return 'Курс доллара на сегодня: ', {dollar_course_table.text.strip()}, ', за бортом ', {weather_value.strip()}
+ if dollar_course_table and weather_value:  # проверка непустых строк
+  return f'Курс доллара на сегодня: {dollar_course_table.text.strip()}, за бортом {weather_value.text.strip()}'
  else:
   print('DOM одного из сайтов изменен!')
   sys.exit(1)
