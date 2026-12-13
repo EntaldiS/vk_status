@@ -20,14 +20,15 @@ def vk_oauth_n_status_posting(string):
 
 
 def parsing_weather_dol_course():
+    header = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'}
     url_bank = 'https://finance.rambler.ru/currencies/'
     url_weather = 'https://rp5.ru/%D0%9F%D0%BE%D0%B3%D0%BE%D0%B4%D0%B0_%D' \
                   '0%B2_%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D1%8F%D1%80%D1%81%D0%BA%' \
                   'D0%B5,_%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D1%8F%D1%80%D1%81%D0%BA%D0%B8%D' \
                   '0%B9_%D0%BA%D1%80%D0%B0%D0%B9'
     try:
-        response_bank = requests.get(url_bank, timeout=10)
-        response_weather = requests.get(url_weather, timeout=10)
+        response_bank = requests.get(url_bank, header=header, timeout=10)
+        response_weather = requests.get(url_weather, header=header, timeout=10)
     except RequestException as err:
         print(f'Ошибка сети с кодом: {err}')
         sys.exit(1)
