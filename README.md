@@ -1,3 +1,3 @@
 # vk_status
 
-Парсит погоду, курс доллара в статус пользователя вк через VK API по VK токену
+## Sets vk_status with weather and dollar course that are parsed from 2 sites
